@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi Sistem Face Recognition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">📚 Dokumentasi Sistem Face Recognition</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Dokumentasi lengkap untuk sistem absensi menggunakan teknologi pengenalan wajah dengan React TypeScript dan FaceAPI.js
+            </p>
+        </header>
+
+        <!-- Table of Contents -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">📑 Daftar Isi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="#overview" class="flex items-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                    <span class="mr-3">🔍</span>
+                    <span>Overview Sistem</span>
+                </a>
+                <a href="#state-management" class="flex items-center p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                    <span class="mr-3">⚡</span>
+                    <span>State Management</span>
+                </a>
+                <a href="#model-loading" class="flex items-center p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
+                    <span class="mr-3">🤖</span>
+                    <span>Loading Model AI</span>
+                </a>
+                <a href="#camera-control" class="flex items-center p-3 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors">
+                    <span class="mr-3">📷</span>
+                    <span>Kontrol Kamera</span>
+                </a>
+                <a href="#face-detection" class="flex items-center p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                    <span class="mr-3">👁️</span>
+                    <span>Deteksi Wajah</span>
+                </a>
+                <a href="#recognition" class="flex items-center p-3 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors">
+                    <span class="mr-3">🎯</span>
+                    <span>Pengenalan Wajah</span>
+                </a>
+                <a href="#registration" class="flex items-center p-3 bg-pink-50 rounded-lg hover:bg-pink-100 transition-colors">
+                    <span class="mr-3">📝</span>
+                    <span>Registrasi Karyawan</span>
+                </a>
+                <a href="#attendance" class="flex items-center p-3 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors">
+                    <span class="mr-3">✅</span>
+                    <span>Sistem Absensi</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <section id="overview" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">🔍 Overview Sistem</h2>
+                <p class="text-gray-600 mb-4">
+                    Sistem ini menggunakan FaceAPI.js untuk melakukan deteksi dan pengenalan wajah secara real-time melalui webcam.
+                    Terdiri dari beberapa komponen utama yang bekerja bersama untuk membuat sistem absensi yang aman dan akurat.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800 mb-2">🎯 Tujuan</h3>
+                        <p class="text-sm text-blue-600">Membuat sistem absensi otomatis menggunakan teknologi face recognition</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800 mb-2">🛠️ Teknologi</h3>
+                        <p class="text-sm text-green-600">React, TypeScript, FaceAPI.js, TensorFlow.js</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-purple-800 mb-2">📊 Fitur</h3>
+                        <p class="text-sm text-purple-600">Deteksi real-time, registrasi wajah, verifikasi absensi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- State Management Section -->
+        <section id="state-management" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">⚡ State Management</h2>
+                <p class="text-gray-600 mb-4">
+                    Menggunakan React hooks untuk mengelola state aplikasi termasuk status model, kamera, dan data karyawan.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- useRef Section -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-3">🎯 useRef - Referensi DOM & Storage</h3>
+                        <pre><code class="language-typescript">
+const videoRef = useRef<HTMLVideoElement>(null);
+const canvasRef = useRef<HTMLCanvasElement>(null);
+const registeredFaces = useRef<Map<string, Float32Array>>(new Map());
+                        </code></pre>
+                        <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="bg-blue-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-blue-800">videoRef</h4>
+                                <p class="text-sm text-blue-600">Referensi ke elemen video untuk stream kamera</p>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-green-800">canvasRef</h4>
+                                <p class="text-sm text-green-600">Referensi ke canvas untuk menggambar deteksi wajah</p>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-purple-800">registeredFaces</h4>
+                                <p class="text-sm text-purple-600">Map untuk menyimpan descriptor wajah karyawan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- useState Section -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-3">📊 useState - State Management</h3>
+                        <pre><code class="language-typescript">
+const [isModelsLoaded, setIsModelsLoaded] = useState(false);
+const [isCameraStarted, setIsCameraStarted] = useState(false);
+const [attendanceStatus, setAttendanceStatus] = useState<string>("");
+const [employeeId, setEmployeeId] = useState<string>("");
+const [similarityPercent, setSimilarityPercent] = useState<number>(0);
+                        </code></pre>
+                        <div class="mt-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div class="bg-yellow-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800">isModelsLoaded</h4>
+                                <p class="text-sm text-yellow-600">Status loading model AI FaceAPI</p>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-red-800">isCameraStarted</h4>
+                                <p class="text-sm text-red-600">Status aktif/tidaknya kamera</p>
+                            </div>
+                            <div class="bg-green-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-green-800">attendanceStatus</h4>
+                                <p class="text-sm text-green-600">Pesan status absensi terbaru</p>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-blue-800">employeeId</h4>
+                                <p class="text-sm text-blue-600">ID karyawan untuk registrasi</p>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-purple-800">similarityPercent</h4>
+                                <p class="text-sm text-purple-600">Persentase kemiripan wajah (0-100%)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Loading Section -->
+        <section id="model-loading" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">🤖 Loading Model AI</h2>
+                <p class="text-gray-600 mb-4">
+                    Fungsi untuk memuat model-machine learning yang diperlukan oleh FaceAPI.js dari folder public/models.
+                </p>
+
+                <pre><code class="language-typescript">
+const loadModels = async () => {
+    try {
+        const MODEL_URL = '/models';
+        await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+        await faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL);
+        await faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL);
+        
+        console.log('Models loaded successfully');
+        setIsModelsLoaded(true);
+    } catch (error) {
+        console.error('Error loading models:', error);
+    }
+}
+                </code></pre>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800 mb-2">tinyFaceDetector</h3>
+                        <p class="text-sm text-blue-600">Model untuk deteksi wajah secara real-time dengan performa tinggi</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800 mb-2">faceLandmark68Net</h3>
+                        <p class="text-sm text-green-600">Model untuk mendeteksi 68 titik landmark pada wajah (mata, hidung, mulut)</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-purple-800 mb-2">faceRecognitionNet</h3>
+                        <p class="text-sm text-purple-600">Model untuk ekstraksi ciri wajah (face descriptor) untuk recognition</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camera Control Section -->
+        <section id="camera-control" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">📷 Kontrol Kamera</h2>
+                <p class="text-gray-600 mb-4">
+                    Fungsi untuk mengakses dan mengontrol webcam perangkat menggunakan WebRTC API.
+                </p>
+
+                <pre><code class="language-typescript">
+const startCamera = async () => {
+    try {
+        if (!videoRef.current) return;
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                width: 640,
+                height: 480,
+                facingMode: "user"
+            }
+        });
+        
+        videoRef.current.srcObject = stream;
+        
+        return new Promise<void>((resolve) => {
+            if (videoRef.current) {
+                videoRef.current.onloadedmetadata = () => {
+                    videoRef.current?.play();
+                    setIsCameraStarted(true);
+                    resolve();
+                };
+            }
+        });
+    } catch (error) {
+        console.error('Error accessing camera:', error);
+        setAttendanceStatus("Error: Cannot access camera");
+    }
+}
+                </code></pre>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-yellow-800 mb-2">navigator.mediaDevices.getUserMedia()</h3>
+                        <p class="text-sm text-yellow-600">Web API untuk mengakses media devices seperti kamera dan microphone</p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-red-800 mb-2">facingMode: "user"</h3>
+                        <p class="text-sm text-red-600">Menggunakan kamera depan (front camera) untuk selfie mode</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Face Detection Section -->
+        <section id="face-detection" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">👁️ Deteksi Wajah Real-time</h2>
+                <p class="text-gray-600 mb-4">
+                    Fungsi utama untuk mendeteksi wajah secara kontinu dari stream video kamera.
+                </p>
+
+                <pre><code class="language-typescript">
+const detectFaces = async () => {
+    if (!videoRef.current || !canvasRef.current) return;
+
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    
+    canvas.width = video.width;
+    canvas.height = video.height;
+    
+    const displaySize = { width: video.width, height: video.height };
+    faceapi.matchDimensions(canvas, displaySize);
+
+    const detectionInterval = setInterval(async () => {
+        if (!videoRef.current || videoRef.current.paused || videoRef.current.ended) {
+            clearInterval(detectionInterval);
+            return;
+        }
+
+        try {
+            const detections = await faceapi
+                .detectAllFaces(videoRef.current, new faceapi.TinyFaceDetectorOptions())
+                .withFaceLandmarks()
+                .withFaceDescriptors();
+
+            const resizedDetections = faceapi.resizeResults(detections, displaySize);
+            
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            faceapi.draw.drawDetections(canvas, resizedDetections);
+            faceapi.draw.drawFaceLandmarks(canvas, resizedDetections);
+
+            if (detections.length > 0 && registeredFaces.current.size > 0) {
+                checkFaceRecognition(detections);
+            }
+        } catch (error) {
+            console.error('Error during face detection:', error);
+        }
+    }, 100);
+}
+                </code></pre>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-blue-800 mb-2">detectAllFaces()</h3>
+                        <p class="text-sm text-blue-600">Mendeteksi semua wajah dalam frame video</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800 mb-2">withFaceLandmarks()</h3>
+                        <p class="text-sm text-green-600">Mendapatkan 68 titik landmark wajah</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-purple-800 mb-2">withFaceDescriptors()</h3>
+                        <p class="text-sm text-purple-600">Mengekstrak ciri unik wajah sebagai vektor numerik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Face Recognition Section -->
+        <section id="recognition" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">🎯 Pengenalan & Perbandingan Wajah</h2>
+                <p class="text-gray-600 mb-4">
+                    Fungsi untuk membandingkan wajah yang terdeteksi dengan wajah-wajah yang sudah terdaftar.
+                </p>
+
+                <pre><code class="language-typescript">
+const checkFaceRecognition = (detections) => {
+    let bestMatch = null;
+    let bestDistance = Infinity;
+    let bestSimilarity = 0;
+
+    detections.forEach(detection => {
+        for (let [employeeId, registeredDescriptor] of registeredFaces.current) {
+            const distance = faceapi.euclideanDistance(
+                detection.descriptor,
+                registeredDescriptor
+            );
+
+            const similarity = distanceToSimilarity(distance);
+
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                bestMatch = employeeId;
+                bestSimilarity = similarity;
+            }
+        }
+    });
+
+    const threshold = 0.6;
+    if (bestDistance < threshold) {
+        setAttendanceStatus(`Karyawan ${bestMatch} dikenali!`);
+        setSimilarityPercent(bestSimilarity);
+    } else {
+        setAttendanceStatus("Wajah terdeteksi tetapi tidak dikenali");
+        setSimilarityPercent(bestSimilarity);
+    }
+}
+
+const distanceToSimilarity = (distance: number): number => {
+    const threshold = 0.6;
+    if (distance >= threshold) return 0;
+    return Math.max(0, Math.round((1 - (distance / threshold)) * 100));
+}
+                </code></pre>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-red-800 mb-2">Euclidean Distance</h3>
+                        <p class="text-sm text-red-600 mb-2">Jarak antara dua vektor descriptor wajah:</p>
+                        <ul class="text-sm text-red-600 list-disc list-inside">
+                            <li><strong>0.0</strong> - Wajah identik sempurna</li>
+                            <li><strong>0.0-0.6</strong> - Sangat mirip (dianggap match)</li>
+                            <li><strong>> 0.6</strong> - Tidak mirip</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800 mb-2">Similarity Conversion</h3>
+                        <p class="text-sm text-green-600 mb-2">Konversi distance ke persentase:</p>
+                        <ul class="text-sm text-green-600 list-disc list-inside">
+                            <li><strong>Distance 0.0</strong> → 100% similarity</li>
+                            <li><strong>Distance 0.3</strong> → 50% similarity</li>
+                            <li><strong>Distance 0.6</strong> → 0% similarity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registration" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">📝 Registrasi Karyawan Baru</h2>
+                <p class="text-gray-600 mb-4">
+                    Fungsi untuk mendaftarkan wajah karyawan baru ke dalam sistem dengan ID unik.
+                </p>
+
+                <pre><code class="language-typescript">
+const registerEmployee = async () => {
+    if (!employeeId.trim()) {
+        setAttendanceStatus("Masukkan ID karyawan");
+        return;
+    }
+
+    if (!videoRef.current) {
+        setAttendanceStatus("Kamera tidak tersedia");
+        return;
+    }
+
+    try {
+        const detection = await faceapi
+            .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions())
+            .withFaceLandmarks()
+            .withFaceDescriptor();
+
+        if (detection) {
+            registeredFaces.current.set(employeeId, detection.descriptor);
+            setAttendanceStatus(`Karyawan ${employeeId} berhasil didaftarkan!`);
+            setEmployeeId("");
+            setSimilarityPercent(0);
+        } else {
+            setAttendanceStatus("Tidak ada wajah yang terdeteksi untuk pendaftaran");
+        }
+    } catch (error) {
+        console.error('Error during registration:', error);
+        setAttendanceStatus("Error selama pendaftaran");
+    }
+}
+                </code></pre>
+
+                <div class="mt-6 bg-blue-50 p-4 rounded-lg">
+                    <h3 class="font-semibold text-blue-800 mb-2">📋 Proses Registrasi</h3>
+                    <ol class="text-sm text-blue-600 list-decimal list-inside space-y-2">
+                        <li>Validasi input ID karyawan</li>
+                        <li>Periksa ketersediaan kamera</li>
+                        <li>Deteksi satu wajah dari video stream</li>
+                        <li>Ekstrak face descriptor (vektor ciri wajah)</li>
+                        <li>Simpan ke Map dengan ID sebagai key</li>
+                        <li>Reset form dan tampilkan konfirmasi</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance System Section -->
+        <section id="attendance" class="mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">✅ Sistem Absensi</h2>
+                <p class="text-gray-600 mb-4">
+                    Fungsi utama untuk melakukan pengecekan absensi dengan memverifikasi identitas karyawan.
+                </p>
+
+                <pre><code class="language-typescript">
+const checkAttendance = async () => {
+    if (!videoRef.current) {
+        setAttendanceStatus("Kamera tidak tersedia");
+        return;
+    }
+
+    try {
+        const detection = await faceapi
+            .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions())
+            .withFaceLandmarks()
+            .withFaceDescriptor();
+
+        if (!detection) {
+            setAttendanceStatus("Tidak ada wajah yang terdeteksi");
+            setSimilarityPercent(0);
+            return null;
+        }
+
+        let bestMatch = null;
+        let minDistance = Infinity;
+        let bestSimilarity = 0;
+
+        for (let [employeeId, registeredDescriptor] of registeredFaces.current) {
+            const distance = faceapi.euclideanDistance(
+                detection.descriptor,
+                registeredDescriptor
+            );
+
+            const similarity = distanceToSimilarity(distance);
+
+            if (distance < minDistance) {
+                minDistance = distance;
+                bestMatch = employeeId;
+                bestSimilarity = similarity;
+            }
+        }
+
+        const threshold = 0.6;
+        if (minDistance < threshold) {
+            setAttendanceStatus(`Absensi diterima untuk karyawan ${bestMatch}!`);
+            setSimilarityPercent(bestSimilarity);
+            return bestMatch;
+        } else {
+            setAttendanceStatus("Wajah tidak dikenali");
+            setSimilarityPercent(bestSimilarity);
+            return null;
+        }
+    } catch (error) {
+        console.error('Error during attendance check:', error);
+        setAttendanceStatus("Error selama pengecekan absensi");
+        return null;
+    }
+}
+                </code></pre>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-800 mb-2">🎯 Alur Absensi</h3>
+                        <ol class="text-sm text-green-600 list-decimal list-inside space-y-2">
+                            <li>User klik "Cek Kehadiran"</li>
+                            <li>Sistem deteksi wajah dari kamera</li>
+                            <li>Bandingkan dengan semua wajah terdaftar</li>
+                            <li>Cari kecocokan terbaik (distance terendah)</li>
+                            <li>Jika distance < 0.6 → Absensi diterima</li>
+                            <li>Tampilkan hasil dan similarity percentage</li>
+                        </ol>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-purple-800 mb-2">⚡ Optimasi</h3>
+                        <ul class="text-sm text-purple-600 list-disc list-inside space-y-2">
+                            <li><strong>Threshold 0.6</strong> - Keseimbangan antara akurasi dan false positive</li>
+                            <li><strong>Best Match</strong> - Selalu pilih karyawan dengan similarity tertinggi</li>
+                            <li><strong>Error Handling</strong> - Tangani semua kemungkinan error dengan graceful degradation</li>
+                            <li><strong>Real-time Feedback</strong> - User dapat melihat proses dan hasil secara langsung</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-12">
+            <p>Dokumentasi Sistem Face Recognition - Dibuat dengan ❤️ menggunakan React, TypeScript, dan FaceAPI.js</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize syntax highlighting
+        hljs.highlightAll();
+        
+        // Smooth scroll for table of contents
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
